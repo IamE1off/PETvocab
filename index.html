@@ -160,6 +160,13 @@
       vertical-align: baseline;
       margin: 0 2px;
     }
+
+    /* Drag & drop zone highlight for Exercise 1a */
+    .drop-zone-active {
+      border-color: #B8338A !important;
+      background-color: rgba(184, 51, 138, 0.12) !important;
+      transform: scale(1.01);
+    }
   </style>
 </head>
 <body class="bg-sand-50 text-sand-900 dark:bg-plum-950 dark:text-sand-50 min-h-screen font-sans antialiased selection:bg-magenta-500 selection:text-white">
@@ -277,9 +284,9 @@
         section: "Section 3: Verbs",
         badgeColor: "bg-coral-500",
         units: [
-          { id: "unit_12_modal_verbs", num: 12, title: "Modal verbs", pages: "pp. 29–30", active: false },
-          { id: "unit_13_phrasal_verbs", num: 13, title: "Phrasal verbs", pages: "pp. 31–32", active: false },
-          { id: "unit_14_verb_forms", num: 14, title: "Verb forms & verb patterns", pages: "pp. 33–34", active: false },
+          { id: "unit_12_modal_verbs", num: 12, title: "Modal verbs", pages: "pp. 29–30", active: true },
+          { id: "unit_13_phrasal_verbs", num: 13, title: "Phrasal verbs", pages: "pp. 31–32", active: true },
+          { id: "unit_14_verb_forms", num: 14, title: "Verb forms & verb patterns", pages: "pp. 33–34", active: true },
         ]
       },
       {
@@ -3003,6 +3010,507 @@
             ]
           }
         ]
+      },
+      unit_12_modal_verbs: {
+        id: "unit_12_modal_verbs",
+        num: 12,
+        title: "Modal verbs",
+        sectionTitle: "Section 3: Verbs",
+        pages: [29, 30],
+        grammarBoxes: {
+          gram_12a: {
+            id: "gram_12a",
+            page: 29,
+            title: "Modal verbs — Ability, permission, obligation & deduction",
+            html: `
+              <div class="space-y-2.5 text-xs sm:text-sm">
+                <p><strong>Modal verbs</strong> (<em>can, could, may, might, must, have to, should, need to, would</em>) are followed by the base infinitive without <em>to</em> (except <em>have to</em> and <em>need to</em>). They do not add <em>-s</em> in the third person singular.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div class="p-3 rounded-xl bg-sand-100 dark:bg-plum-950 border border-sand-300 dark:border-plum-700 space-y-1">
+                    <div class="font-extrabold text-magenta-600 dark:text-gold-400">Ability, Permission &amp; Advice</div>
+                    <div>• <strong>can / could</strong>: ability or permission (<em>can swim, could drive at 18</em>)</div>
+                    <div>• <strong>may / might</strong>: possibility or polite permission (<em>it might rain later</em>)</div>
+                    <div>• <strong>should / ought to</strong>: advice or recommendation (<em>you should rest</em>)</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-sand-100 dark:bg-plum-950 border border-sand-300 dark:border-plum-700 space-y-1">
+                    <div class="font-extrabold text-magenta-600 dark:text-gold-400">Obligation, Prohibition &amp; Deduction</div>
+                    <div>• <strong>must / have to</strong>: necessity or obligation</div>
+                    <div>• <strong>mustn't</strong>: prohibition (<em>you mustn't smoke here</em>)</div>
+                    <div>• <strong>don't have to</strong>: no obligation (<em>you don't have to pay</em>)</div>
+                    <div>• <strong>must / can't</strong>: logical deduction (<em>she must be tired / he can't be at home</em>)</div>
+                  </div>
+                </div>
+              </div>
+            `
+          }
+        },
+        exercises: [
+          {
+            id: "ex_12a",
+            code: "12a",
+            title: "Exercise a — Sorting modal verbs by main function",
+            page: 29,
+            pagesLabel: "Page 29",
+            grammarId: "gram_12a",
+            type: "sort",
+            instruction: "Put each modal phrase into its main function group: ABILITY/PERMISSION, OBLIGATION/ADVICE, or POSSIBILITY/DEDUCTION.",
+            categories: ["ABILITY/PERMISSION", "OBLIGATION/ADVICE", "POSSIBILITY/DEDUCTION"],
+            items: [
+              { id: "1", word: "can speak Spanish", answers: ["ABILITY/PERMISSION"] },
+              { id: "2", word: "must wear a seatbelt", answers: ["OBLIGATION/ADVICE"] },
+              { id: "3", word: "might rain this evening", answers: ["POSSIBILITY/DEDUCTION"] },
+              { id: "4", word: "should see a doctor", answers: ["OBLIGATION/ADVICE"] },
+              { id: "5", word: "could swim at age five", answers: ["ABILITY/PERMISSION"] },
+              { id: "6", word: "must be at work now", answers: ["POSSIBILITY/DEDUCTION"] },
+              { id: "7", word: "have to show ID", answers: ["OBLIGATION/ADVICE"] },
+              { id: "8", word: "may arrive late", answers: ["POSSIBILITY/DEDUCTION"] },
+              { id: "9", word: "can borrow my pen", answers: ["ABILITY/PERMISSION"] }
+            ]
+          },
+          {
+            id: "ex_12b",
+            code: "12b",
+            title: "Exercise b — Choosing the right modal verb",
+            page: 29,
+            pagesLabel: "Page 29",
+            grammarId: "gram_12a",
+            type: "choice",
+            instruction: "Choose the correct modal verb or phrase to complete each sentence.",
+            items: [
+              {
+                id: "1",
+                before: "1. You",
+                options: ["mustn't", "don't have to"],
+                after: "take photos inside the museum — it's strictly forbidden.",
+                answers: ["mustn't"],
+                displayAnswer: "mustn't"
+              },
+              {
+                id: "2",
+                before: "2. The entry is free on Tuesdays, so you",
+                options: ["mustn't", "don't have to"],
+                after: "buy a ticket.",
+                answers: ["don't have to"],
+                displayAnswer: "don't have to"
+              },
+              {
+                id: "3",
+                before: "3. It looks like dark clouds are gathering; it",
+                options: ["might", "can't"],
+                after: "snow later today.",
+                answers: ["might"],
+                displayAnswer: "might"
+              },
+              {
+                id: "4",
+                before: "4. Liam has been running for ten kilometres — he",
+                options: ["must", "can't"],
+                after: "be feeling thirsty!",
+                answers: ["must"],
+                displayAnswer: "must"
+              },
+              {
+                id: "5",
+                before: "5. That",
+                options: ["can't", "must"],
+                after: "be Chloe's car — she sold it last month.",
+                answers: ["can't"],
+                displayAnswer: "can't"
+              },
+              {
+                id: "6",
+                before: "6. You look exhausted. I think you",
+                options: ["should", "may"],
+                after: "go to bed earlier tonight.",
+                answers: ["should"],
+                displayAnswer: "should"
+              }
+            ]
+          },
+          {
+            id: "ex_12c",
+            code: "12c",
+            title: "Exercise c — Completing sentences with modal verbs",
+            page: 30,
+            pagesLabel: "Page 30",
+            grammarId: "gram_12a",
+            type: "gap_sentences",
+            instruction: "Complete each sentence using a suitable modal verb or modal phrase from the box.",
+            wordBank: ["can't", "could", "don't have to", "might", "must", "mustn't", "should"],
+            items: [
+              { id: "1", before: "1. Passengers", after: "keep their seatbelts fastened while the plane is taking off.", answers: ["must"], displayAnswer: "must" },
+              { id: "2", before: "2. When I was younger I", after: "run much faster than I can now.", answers: ["could"], displayAnswer: "could" },
+              { id: "3", before: "3. We have plenty of time before the film starts, so we", after: "rush.", answers: ["don't have to"], displayAnswer: "don't have to" },
+              { id: "4", before: "4. You", after: "park on double yellow lines or you will get a fine.", answers: ["mustn't"], displayAnswer: "mustn't" },
+              { id: "5", before: "5. I'm not sure where Ben is; he", after: "be in the library.", answers: ["might"], displayAnswer: "might" },
+              { id: "6", before: "6. If you want to improve your English, you", after: "read graded books regularly.", answers: ["should"], displayAnswer: "should" },
+              { id: "7", before: "7. She just left the house two minutes ago, so she", after: "be in Scotland already!", answers: ["can't"], displayAnswer: "can't" }
+            ]
+          },
+          {
+            id: "ex_12d",
+            code: "12d",
+            title: "Exercise d — Modal verbs in a notice & message (Continuous text)",
+            page: 30,
+            pagesLabel: "Page 30",
+            grammarId: "gram_12a",
+            type: "continuous_text",
+            instruction: "Complete the note below using suitable modal verbs from the box.",
+            wordBank: ["can", "can't", "could", "have to", "might", "must", "mustn't", "should"],
+            studyNote: "In PET Reading Part 1 (short notices and messages), modal verbs like 'must', 'mustn't', 'don't have to', and 'may/might' often signal rules, permissions, or possibilities.",
+            segments: [
+              { text: "Language Club Reminder\n\nHello everyone, just a quick note before tomorrow's trip to Bath. All students " },
+              { gapId: "1", placeholder: "(1)" },
+              { text: " meet outside the main gate by 8.15am because the coach leaves promptly. You " },
+              { gapId: "2", placeholder: "(2)" },
+              { text: " bring a packed lunch if you want to, or you " },
+              { gapId: "3", placeholder: "(3)" },
+              { text: " buy sandwiches at the station café. Remember that you " },
+              { gapId: "4", placeholder: "(4)" },
+              { text: " forget your student ID card, as it gives us cheaper entry to the Roman Baths. The weather forecast says it " },
+              { gapId: "5", placeholder: "(5)" },
+              { text: " rain in the afternoon, so you " },
+              { gapId: "6", placeholder: "(6)" },
+              { text: " pack a light jacket or umbrella. Also, please note that you " },
+              { gapId: "7", placeholder: "(7)" },
+              { text: " use flash photography inside the historic rooms. If anyone has a problem tomorrow morning, they " },
+              { gapId: "8", placeholder: "(8)" },
+              { text: " call me on my mobile." }
+            ],
+            items: [
+              { id: "1", label: "(1)", answers: ["must", "have to"], displayAnswer: "must / have to" },
+              { id: "2", label: "(2)", answers: ["can", "could"], displayAnswer: "can / could" },
+              { id: "3", label: "(3)", answers: ["can", "could"], displayAnswer: "can / could" },
+              { id: "4", label: "(4)", answers: ["mustn't", "must not"], displayAnswer: "mustn't" },
+              { id: "5", label: "(5)", answers: ["might", "could"], displayAnswer: "might / could" },
+              { id: "6", label: "(6)", answers: ["should"], displayAnswer: "should" },
+              { id: "7", label: "(7)", answers: ["mustn't", "must not"], displayAnswer: "mustn't" },
+              { id: "8", label: "(8)", answers: ["can", "could"], displayAnswer: "can / could" }
+            ]
+          }
+        ]
+      },
+      unit_13_phrasal_verbs: {
+        id: "unit_13_phrasal_verbs",
+        num: 13,
+        title: "Phrasal verbs",
+        sectionTitle: "Section 3: Verbs",
+        pages: [31, 32],
+        grammarBoxes: {
+          gram_13a: {
+            id: "gram_13a",
+            page: 31,
+            title: "Phrasal verbs — Verb + adverb / preposition",
+            html: `
+              <div class="space-y-2.5 text-xs sm:text-sm">
+                <p>A <strong>phrasal verb</strong> is a verb combined with an adverb or a preposition (or both) to give a new meaning, often different from the verb on its own (for example: <em>look</em> vs. <em>look after</em>, <em>give</em> vs. <em>give up</em>).</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div class="p-3 rounded-xl bg-sand-100 dark:bg-plum-950 border border-sand-300 dark:border-plum-700 space-y-1">
+                    <div class="font-extrabold text-magenta-600 dark:text-gold-400">Everyday Phrasal Verbs</div>
+                    <div>• <strong>get up</strong> (leave bed) / <strong>set off</strong> (start a journey)</div>
+                    <div>• <strong>look after</strong> (take care of) / <strong>look for</strong> (try to find)</div>
+                    <div>• <strong>turn on / turn off</strong> (start/stop a machine or light)</div>
+                    <div>• <strong>fill in / fill out</strong> (complete a form)</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-sand-100 dark:bg-plum-950 border border-sand-300 dark:border-plum-700 space-y-1">
+                    <div class="font-extrabold text-magenta-600 dark:text-gold-400">Separable vs. Inseparable</div>
+                    <div>• With many two-part verbs (like <em>turn off the TV</em>), a noun object can go after the particle or between the verb and particle (<em>turn the TV off</em>).</div>
+                    <div>• If the object is a pronoun (<em>it, them</em>), it goes in the middle: <em>turn it off</em>.</div>
+                    <div>• Verbs like <em>look after</em> stay together: <em>look after the children</em>.</div>
+                  </div>
+                </div>
+              </div>
+            `
+          }
+        },
+        exercises: [
+          {
+            id: "ex_13a",
+            code: "13a",
+            title: "Exercise a — Sorting phrasal verbs by topic or meaning",
+            page: 31,
+            pagesLabel: "Page 31",
+            grammarId: "gram_13a",
+            type: "sort",
+            instruction: "Put each phrasal verb into its closest category: TRAVEL/DAILY ROUTINE, CARE/SEARCH, or MACHINES/FORMS.",
+            categories: ["TRAVEL/DAILY ROUTINE", "CARE/SEARCH", "MACHINES/FORMS"],
+            items: [
+              { id: "1", word: "get up", answers: ["TRAVEL/DAILY ROUTINE"] },
+              { id: "2", word: "look after", answers: ["CARE/SEARCH"] },
+              { id: "3", word: "turn off", answers: ["MACHINES/FORMS"] },
+              { id: "4", word: "set off", answers: ["TRAVEL/DAILY ROUTINE"] },
+              { id: "5", word: "look for", answers: ["CARE/SEARCH"] },
+              { id: "6", word: "fill in", answers: ["MACHINES/FORMS"] },
+              { id: "7", word: "go away", answers: ["TRAVEL/DAILY ROUTINE"] },
+              { id: "8", word: "turn on", answers: ["MACHINES/FORMS"] },
+              { id: "9", word: "find out", answers: ["CARE/SEARCH"] }
+            ]
+          },
+          {
+            id: "ex_13b",
+            code: "13b",
+            title: "Exercise b — Matching phrasal verbs to definitions",
+            page: 31,
+            pagesLabel: "Page 31",
+            grammarId: "gram_13a",
+            type: "match",
+            instruction: "Match each phrasal verb on the left with its meaning on the right.",
+            options: [
+              { value: "d. stop trying or stop a habit", label: "d. stop trying or stop a habit" },
+              { value: "a. take care of someone or something", label: "a. take care of someone or something" },
+              { value: "f. get information or discover", label: "f. get information or discover" },
+              { value: "b. start a journey", label: "b. start a journey" },
+              { value: "e. try to find something lost", label: "e. try to find something lost" },
+              { value: "c. put on clothes to see if they fit", label: "c. put on clothes to see if they fit" }
+            ],
+            items: [
+              { id: "1", prompt: "1. look after", answers: ["a. take care of someone or something", "a"], displayAnswer: "a. take care of someone or something" },
+              { id: "2", prompt: "2. set off", answers: ["b. start a journey", "b"], displayAnswer: "b. start a journey" },
+              { id: "3", prompt: "3. try on", answers: ["c. put on clothes to see if they fit", "c"], displayAnswer: "c. put on clothes to see if they fit" },
+              { id: "4", prompt: "4. give up", answers: ["d. stop trying or stop a habit", "d"], displayAnswer: "d. stop trying or stop a habit" },
+              { id: "5", prompt: "5. look for", answers: ["e. try to find something lost", "e"], displayAnswer: "e. try to find something lost" },
+              { id: "6", prompt: "6. find out", answers: ["f. get information or discover", "f"], displayAnswer: "f. get information or discover" }
+            ]
+          },
+          {
+            id: "ex_13c",
+            code: "13c",
+            title: "Exercise c — Completing sentences with phrasal verbs",
+            page: 32,
+            pagesLabel: "Page 32",
+            grammarId: "gram_13a",
+            type: "gap_sentences",
+            instruction: "Complete each sentence with a suitable phrasal verb from the box. Change the verb tense if necessary.",
+            wordBank: ["fill in", "find out", "gave up", "get up", "look after", "set off", "try on", "turn off"],
+            items: [
+              { id: "1", before: "1. We need to", after: "early tomorrow morning if we want to beat the traffic.", answers: ["set off", "get up"], displayAnswer: "set off / get up" },
+              { id: "2", before: "2. Can you", after: "my younger brother while I go to the supermarket?", answers: ["look after"], displayAnswer: "look after" },
+              { id: "3", before: "3. Please", after: "the lights and television before you go to bed.", answers: ["turn off"], displayAnswer: "turn off" },
+              { id: "4", before: "4. I really like this jacket — can I", after: "it", answers: ["try on", "try ... on"], displayAnswer: "try on" },
+              { id: "5", before: "5. Please", after: "this application form in black ink and sign the bottom.", answers: ["fill in"], displayAnswer: "fill in" },
+              { id: "6", before: "6. He", after: "smoking two years ago and feels much healthier now.", answers: ["gave up"], displayAnswer: "gave up" },
+              { id: "7", before: "7. Let's search online to", after: "what time the concert starts tonight.", answers: ["find out"], displayAnswer: "find out" }
+            ]
+          },
+          {
+            id: "ex_13d",
+            code: "13d",
+            title: "Exercise d — Phrasal verbs in context (Continuous text)",
+            page: 32,
+            pagesLabel: "Page 32",
+            grammarId: "gram_13a",
+            type: "continuous_text",
+            instruction: "Complete the short story below using suitable phrasal verbs from the box. Use the correct form of each verb.",
+            wordBank: ["broke down", "came across", "get on with", "looked for", "picked up", "ran out of", "turned up", "woke up"],
+            studyNote: "Phrasal verbs are very common in informal English, emails, and stories in PET. Always note the verb + particle together in your vocabulary list.",
+            segments: [
+              { text: "A Day to Remember\n\nLast Sunday morning I " },
+              { gapId: "1", placeholder: "(1)" },
+              { text: " late and rushed to pack my bag for a camping trip. Halfway to the campsite, our car " },
+              { gapId: "2", placeholder: "(2)" },
+              { text: " on a quiet country lane, and we soon realised we had " },
+              { gapId: "3", placeholder: "(3)" },
+              { text: " drinking water. While I " },
+              { gapId: "4", placeholder: "(4)" },
+              { text: " a nearby farmhouse to ask for help, I " },
+              { gapId: "5", placeholder: "(5)" },
+              { text: " an old friend from school who was walking her dog. She kindly " },
+              { gapId: "6", placeholder: "(6)" },
+              { text: " us and drove us to the nearest garage, where a mechanic finally " },
+              { gapId: "7", placeholder: "(7)" },
+              { text: " to fix our car. In the end everything went smoothly, and I really " },
+              { gapId: "8", placeholder: "(8)" },
+              { text: " my new camping neighbours!" }
+            ],
+            items: [
+              { id: "1", label: "(1)", answers: ["woke up"], displayAnswer: "woke up" },
+              { id: "2", label: "(2)", answers: ["broke down"], displayAnswer: "broke down" },
+              { id: "3", label: "(3)", answers: ["run out of", "ran out of"], displayAnswer: "run out of" },
+              { id: "4", label: "(4)", answers: ["looked for"], displayAnswer: "looked for" },
+              { id: "5", label: "(5)", answers: ["came across"], displayAnswer: "came across" },
+              { id: "6", label: "(6)", answers: ["picked up"], displayAnswer: "picked up" },
+              { id: "7", label: "(7)", answers: ["turned up"], displayAnswer: "turned up" },
+              { id: "8", label: "(8)", answers: ["got on with", "get on with"], displayAnswer: "got on with" }
+            ]
+          }
+        ]
+      },
+      unit_14_verb_forms: {
+        id: "unit_14_verb_forms",
+        num: 14,
+        title: "Verb forms & verb patterns",
+        sectionTitle: "Section 3: Verbs",
+        pages: [33, 34],
+        grammarBoxes: {
+          gram_14a: {
+            id: "gram_14a",
+            page: 33,
+            title: "Verb forms & verb patterns (-ing vs. to + infinitive)",
+            html: `
+              <div class="space-y-2.5 text-xs sm:text-sm">
+                <p>After many English verbs, the second verb takes either the <strong>-ing form</strong> (gerund) or <strong>to + infinitive</strong>, depending on the verb before it or the preposition that comes before it.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div class="p-3 rounded-xl bg-sand-100 dark:bg-plum-950 border border-sand-300 dark:border-plum-700 space-y-1">
+                    <div class="font-extrabold text-magenta-600 dark:text-gold-400">Verb + -ing Form</div>
+                    <div>• After verbs of liking/disliking &amp; everyday verbs: <em>enjoy, finish, mind, suggest, avoid, keep, miss</em> (e.g. <em>enjoy swimming, finish doing</em>).</div>
+                    <div>• Always after <strong>prepositions</strong> (e.g. <em>good at playing, interested in learning, without saying</em>).</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-sand-100 dark:bg-plum-950 border border-sand-300 dark:border-plum-700 space-y-1">
+                    <div class="font-extrabold text-magenta-600 dark:text-gold-400">Verb + to + Infinitive</div>
+                    <div>• After verbs of planning, deciding &amp; promising: <em>decide, hope, plan, promise, want, need, agree, learn, offer, refuse</em> (e.g. <em>decide to go, hope to see</em>).</div>
+                    <div>• After many adjectives (e.g. <em>easy to understand, happy to help</em>).</div>
+                  </div>
+                </div>
+              </div>
+            `
+          }
+        },
+        exercises: [
+          {
+            id: "ex_14a",
+            code: "14a",
+            title: "Exercise a — Sorting verbs by following pattern (-ing vs. to + infinitive)",
+            page: 33,
+            pagesLabel: "Page 33",
+            grammarId: "gram_14a",
+            type: "sort",
+            instruction: "Put each verb into the group that shows the pattern it normally takes next: -ING FORM or TO + INFINITIVE.",
+            categories: ["-ING FORM", "TO + INFINITIVE"],
+            items: [
+              { id: "1", word: "enjoy", answers: ["-ING FORM"] },
+              { id: "2", word: "decide", answers: ["TO + INFINITIVE"] },
+              { id: "3", word: "finish", answers: ["-ING FORM"] },
+              { id: "4", word: "hope", answers: ["TO + INFINITIVE"] },
+              { id: "5", word: "suggest", answers: ["-ING FORM"] },
+              { id: "6", word: "promise", answers: ["TO + INFINITIVE"] },
+              { id: "7", word: "mind", answers: ["-ING FORM"] },
+              { id: "8", word: "plan", answers: ["TO + INFINITIVE"] },
+              { id: "9", word: "avoid", answers: ["-ING FORM"] },
+              { id: "10", word: "offer", answers: ["TO + INFINITIVE"] }
+            ]
+          },
+          {
+            id: "ex_14b",
+            code: "14b",
+            title: "Exercise b — Choosing -ing or to + infinitive in sentences",
+            page: 33,
+            pagesLabel: "Page 33",
+            grammarId: "gram_14a",
+            type: "choice",
+            instruction: "Choose the correct verb form to complete each sentence.",
+            items: [
+              {
+                id: "1",
+                before: "1. We decided",
+                options: ["going", "to go"],
+                after: "to the coast instead of staying in the city.",
+                answers: ["to go"],
+                displayAnswer: "to go"
+              },
+              {
+                id: "2",
+                before: "2. Have you finished",
+                options: ["writing", "to write"],
+                after: "your report for the meeting?",
+                answers: ["writing"],
+                displayAnswer: "writing"
+              },
+              {
+                id: "3",
+                before: "3. She promised",
+                options: ["calling", "to call"],
+                after: "me as soon as her plane landed.",
+                answers: ["to call"],
+                displayAnswer: "to call"
+              },
+              {
+                id: "4",
+                before: "4. I don't mind",
+                options: ["waiting", "to wait"],
+                after: "a few extra minutes outside the café.",
+                answers: ["waiting"],
+                displayAnswer: "waiting"
+              },
+              {
+                id: "5",
+                before: "5. He is very interested in",
+                options: ["learning", "to learn"],
+                after: "how to play the guitar.",
+                answers: ["learning"],
+                displayAnswer: "learning"
+              },
+              {
+                id: "6",
+                before: "6. They hope",
+                options: ["visiting", "to visit"],
+                after: "their grandparents next weekend.",
+                answers: ["to visit"],
+                displayAnswer: "to visit"
+              }
+            ]
+          },
+          {
+            id: "ex_14c",
+            code: "14c",
+            title: "Exercise c — Completing sentences with the correct verb form",
+            page: 34,
+            pagesLabel: "Page 34",
+            grammarId: "gram_14a",
+            type: "gap_sentences",
+            instruction: "Complete each sentence using the correct form (-ing or to + infinitive) of the verb in brackets.",
+            wordBank: ["to buy", "cleaning", "to help", "living", "to move", "reading", "to stay", "travelling"],
+            items: [
+              { id: "1", before: "1. My brother really enjoys", after: "(read) adventure novels in bed.", answers: ["reading"], displayAnswer: "reading" },
+              { id: "2", before: "2. We can't afford", after: "(buy) a new car right now.", answers: ["to buy"], displayAnswer: "to buy" },
+              { id: "3", before: "3. Thank you so much for", after: "(help) us carry the boxes upstairs.", answers: ["helping"], displayAnswer: "helping" },
+              { id: "4", before: "4. They offered", after: "(stay) with us during the festival.", answers: ["to stay"], displayAnswer: "to stay" },
+              { id: "5", before: "5. I miss", after: "(live) near the sea since I moved inland.", answers: ["living"], displayAnswer: "living" },
+              { id: "6", before: "6. She agreed", after: "(move) her appointment to Thursday afternoon.", answers: ["to move"], displayAnswer: "to move" },
+              { id: "7", before: "7. After", after: "(clean) the kitchen, we sat down for a cup of tea.", answers: ["cleaning"], displayAnswer: "cleaning" }
+            ]
+          },
+          {
+            id: "ex_14d",
+            code: "14d",
+            title: "Exercise d — Verb patterns in a message (Continuous text)",
+            page: 34,
+            pagesLabel: "Page 34",
+            grammarId: "gram_14a",
+            type: "continuous_text",
+            instruction: "Complete the message below using the correct form (-ing or to + infinitive) of the verbs in the box.",
+            wordBank: ["arriving", "to bring", "going", "to join", "to meet", "playing", "to take", "watching"],
+            studyNote: "In PET Writing Part 1 (sentence transformations), testing verb + -ing vs. verb + to + infinitive (such as 'suggest + -ing' vs. 'offer/decide/promise + to-infinitive') is very common.",
+            segments: [
+              { text: "Weekend Plans\n\nHi Sam,\n\nI'm planning " },
+              { gapId: "1", placeholder: "(1)" },
+              { text: " a few friends at the park on Saturday afternoon. Maya suggested " },
+              { gapId: "2", placeholder: "(2)" },
+              { text: " a picnic, and Liam offered " },
+              { gapId: "3", placeholder: "(3)" },
+              { text: " his portable speaker. We enjoy " },
+              { gapId: "4", placeholder: "(4)" },
+              { text: " frisbee when the weather is warm, though I don't mind " },
+              { gapId: "5", placeholder: "(5)" },
+              { text: " from the sidelines if it gets too hot! Remember " },
+              { gapId: "6", placeholder: "(6)" },
+              { text: " some sun cream, and don't forget " },
+              { gapId: "7", placeholder: "(7)" },
+              { text: " your camera so we can take photos before " },
+              { gapId: "8", placeholder: "(8)" },
+              { text: " home for dinner.\n\nHope to see you there,\nElla" }
+            ],
+            items: [
+              { id: "1", label: "(1)", answers: ["to meet"], displayAnswer: "to meet" },
+              { id: "2", label: "(2)", answers: ["going", "having"], displayAnswer: "going" },
+              { id: "3", label: "(3)", answers: ["to bring"], displayAnswer: "to bring" },
+              { id: "4", label: "(4)", answers: ["playing"], displayAnswer: "playing" },
+              { id: "5", label: "(5)", answers: ["watching"], displayAnswer: "watching" },
+              { id: "6", label: "(6)", answers: ["to bring", "to put on"], displayAnswer: "to bring" },
+              { id: "7", label: "(7)", answers: ["to take"], displayAnswer: "to take" },
+              { id: "8", label: "(8)", answers: ["going"], displayAnswer: "going" }
+            ]
+          }
+        ]
       }
     };
 
@@ -5536,6 +6044,438 @@
       `;
     }
 
+    function renderPage29Sheet(unit) {
+      const ev12a = evaluateExercise(unit.id, unit.exercises[0]);
+      const ev12b = evaluateExercise(unit.id, unit.exercises[1]);
+
+      const badge12a = ev12a.checked ? `✓ ${ev12a.score}/${ev12a.total}` : `▶ 12a`;
+      const badge12b = ev12b.checked ? `✓ ${ev12b.score}/${ev12b.total}` : `▶ 12b`;
+
+      return `
+        <div class="book-sheet rounded-2xl mx-auto p-[5.5%] flex flex-col justify-between">
+          <div class="absolute right-0 top-[28%] bg-sand-800 text-white px-1.5 py-4 rounded-l-md sheet-small font-bold tracking-widest uppercase" style="writing-mode: vertical-rl;">
+            verbs
+          </div>
+
+          <div class="space-y-[1.1cqi]">
+            <div class="border-b-2 border-sand-900 pb-[0.6cqi] flex items-baseline justify-between">
+              <h2 class="sheet-h1 font-serif font-bold tracking-tight text-sand-900">Modal verbs</h2>
+              <span class="font-bold text-sm text-sand-900">29</span>
+            </div>
+
+            <!-- Grammar Box 12a -->
+            <div class="relative pt-1">
+              <button type="button" onclick="openGrammarModal('${unit.id}', 'gram_12a')"
+                class="hotspot-grammar inset-0 w-full h-full" aria-label="Open Grammar Explanation: Modal verbs">
+                <span class="hotspot-badge bg-blue-700 text-white">📖 Modal Verbs Guide</span>
+              </button>
+              <div class="p-[1cqi] space-y-[0.45cqi] sheet-body bg-sand-100/75 rounded-lg border border-sand-300">
+                <p class="text-sand-800">
+                  <strong>Modal verbs</strong> (<em>can, could, may, might, must, have to, should, would</em>) express ability, permission, advice, obligation, prohibition, or deduction. Most are followed by a bare infinitive (without <em>to</em>).
+                </p>
+              </div>
+            </div>
+
+            <!-- Exercise 12a -->
+            <div class="relative pt-1">
+              <button type="button" onclick="navigate('exercise', { unitId: '${unit.id}', exerciseId: 'ex_12a', returnPage: 29 })"
+                class="hotspot-exercise ${ev12a.checked ? 'completed' : ''} inset-0 w-full h-full" aria-label="Open Exercise 12a">
+                <span class="hotspot-badge ${ev12a.checked ? 'bg-emerald-700' : 'bg-magenta-600'} text-white">${badge12a}</span>
+              </button>
+              <div class="p-[0.9cqi] space-y-[0.35cqi] sheet-body">
+                <div><strong>a.</strong> Put each modal phrase into its main function group: <strong>ABILITY/PERMISSION</strong>, <strong>OBLIGATION/ADVICE</strong>, or <strong>POSSIBILITY/DEDUCTION</strong>.</div>
+                <div class="text-center font-semibold sheet-small bg-sand-100 border border-sand-300 rounded py-0.5 px-2">
+                  can speak Spanish • must wear a seatbelt • might rain this evening • should see a doctor • could swim at age five • must be at work now • have to show ID • may arrive late • can borrow my pen
+                </div>
+              </div>
+            </div>
+
+            <!-- Exercise 12b -->
+            <div class="relative pt-1">
+              <button type="button" onclick="navigate('exercise', { unitId: '${unit.id}', exerciseId: 'ex_12b', returnPage: 29 })"
+                class="hotspot-exercise ${ev12b.checked ? 'completed' : ''} inset-0 w-full h-full" aria-label="Open Exercise 12b">
+                <span class="hotspot-badge ${ev12b.checked ? 'bg-emerald-700' : 'bg-magenta-600'} text-white">${badge12b}</span>
+              </button>
+              <div class="p-[0.9cqi] space-y-[0.3cqi] sheet-body">
+                <div><strong>b.</strong> Choose the correct modal verb or phrase to complete each sentence.</div>
+                <div class="sheet-small space-y-0.5">
+                  <div>1. You <u>mustn't / don't have to</u> take photos inside the museum — it's strictly forbidden.</div>
+                  <div>2. The entry is free on Tuesdays, so you <u>mustn't / don't have to</u> buy a ticket.</div>
+                  <div>3. It looks like dark clouds are gathering; it <u>might / can't</u> snow later today.</div>
+                  <div>4. Liam has been running for ten kilometres — he <u>must / can't</u> be feeling thirsty!</div>
+                  <div>5. That <u>can't / must</u> be Chloe's car — she sold it last month.</div>
+                  <div>6. You look exhausted. I think you <u>should / may</u> go to bed earlier tonight.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-1.5 border-t border-sand-300 flex items-center justify-between sheet-small text-sand-800">
+            <span>© A &amp; C Black Publishers Ltd 2007. For reference see <em>Easier English Basic Dictionary</em></span>
+            <span class="font-bold">29</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPage30Sheet(unit) {
+      const ev12c = evaluateExercise(unit.id, unit.exercises[2]);
+      const ev12d = evaluateExercise(unit.id, unit.exercises[3]);
+
+      const badge12c = ev12c.checked ? `✓ ${ev12c.score}/${ev12c.total}` : `▶ 12c`;
+      const badge12d = ev12d.checked ? `✓ ${ev12d.score}/${ev12d.total}` : `▶ 12d`;
+
+      return `
+        <div class="book-sheet rounded-2xl mx-auto p-[5.5%] flex flex-col justify-between">
+          <div class="absolute left-0 top-[28%] bg-sand-800 text-white px-1.5 py-4 rounded-r-md sheet-small font-bold tracking-widest uppercase" style="writing-mode: vertical-rl; transform: rotate(180deg);">
+            verbs
+          </div>
+
+          <div class="space-y-[1.1cqi]">
+            <div class="border-b-2 border-sand-900 pb-[0.6cqi] flex items-baseline justify-between">
+              <span class="font-bold text-sm text-sand-900">30</span>
+              <h2 class="sheet-h2 font-serif font-bold text-sand-900">Modal verbs</h2>
+            </div>
+
+            <!-- Exercise 12c -->
+            <div class="relative pt-1">
+              <button type="button" onclick="navigate('exercise', { unitId: '${unit.id}', exerciseId: 'ex_12c', returnPage: 30 })"
+                class="hotspot-exercise ${ev12c.checked ? 'completed' : ''} inset-0 w-full h-full" aria-label="Open Exercise 12c">
+                <span class="hotspot-badge ${ev12c.checked ? 'bg-emerald-700' : 'bg-magenta-600'} text-white">${badge12c}</span>
+              </button>
+              <div class="p-[0.9cqi] space-y-[0.3cqi] sheet-body">
+                <div><strong>c.</strong> Complete each sentence using a suitable modal verb or modal phrase from the box.</div>
+                <div class="text-center font-semibold sheet-small bg-sand-100 border border-sand-300 rounded py-0.5 px-2">
+                  can't • could • don't have to • might • must • mustn't • should
+                </div>
+                <div class="sheet-small space-y-0.5">
+                  <div>1. Passengers <span class="blank-line"></span> keep their seatbelts fastened while taking off.</div>
+                  <div>2. When I was younger I <span class="blank-line"></span> run much faster than I can now.</div>
+                  <div>3. We have plenty of time before the film starts, so we <span class="blank-line"></span> rush.</div>
+                  <div>4. You <span class="blank-line"></span> park on double yellow lines or you will get a fine.</div>
+                  <div>5. I'm not sure where Ben is; he <span class="blank-line"></span> be in the library.</div>
+                  <div>6. If you want to improve your English, you <span class="blank-line"></span> read graded books regularly.</div>
+                  <div>7. She just left the house two minutes ago, so she <span class="blank-line"></span> be in Scotland already!</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Exercise 12d -->
+            <div class="relative pt-1">
+              <button type="button" onclick="navigate('exercise', { unitId: '${unit.id}', exerciseId: 'ex_12d', returnPage: 30 })"
+                class="hotspot-exercise ${ev12d.checked ? 'completed' : ''} inset-0 w-full h-full" aria-label="Open Exercise 12d">
+                <span class="hotspot-badge ${ev12d.checked ? 'bg-emerald-700' : 'bg-magenta-600'} text-white">${badge12d}</span>
+              </button>
+              <div class="p-[0.9cqi] space-y-[0.4cqi] sheet-body">
+                <div><strong>d.</strong> Complete the note below using suitable modal verbs from the box.</div>
+                <div class="text-center font-semibold sheet-small bg-sand-100 border border-sand-300 rounded py-0.5 px-2">
+                  can • can't • could • have to • might • must • mustn't • should
+                </div>
+                <div class="sheet-small text-sand-800 leading-snug space-y-0.5">
+                  <div class="font-bold">Language Club Reminder</div>
+                  <p>
+                    All students (1) <span class="blank-line"></span> meet outside the main gate by 8.15am. You (2) <span class="blank-line"></span> bring a packed lunch if you want to, or you (3) <span class="blank-line"></span> buy sandwiches at the station café. Remember that you (4) <span class="blank-line"></span> forget your student ID card. The weather forecast says it (5) <span class="blank-line"></span> rain in the afternoon, so you (6) <span class="blank-line"></span> pack a light jacket. Also, you (7) <span class="blank-line"></span> use flash photography inside the historic rooms. If anyone has a problem, they (8) <span class="blank-line"></span> call me.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-1.5 border-t border-sand-300 flex items-center justify-between sheet-small text-sand-800">
+            <span>© A &amp; C Black Publishers Ltd 2007. For reference see <em>Easier English Basic Dictionary</em></span>
+            <span class="font-bold">30</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPage31Sheet(unit) {
+      const ev13a = evaluateExercise(unit.id, unit.exercises[0]);
+      const ev13b = evaluateExercise(unit.id, unit.exercises[1]);
+
+      const badge13a = ev13a.checked ? `✓ ${ev13a.score}/${ev13a.total}` : `▶ 13a`;
+      const badge13b = ev13b.checked ? `✓ ${ev13b.score}/${ev13b.total}` : `▶ 13b`;
+
+      return `
+        <div class="book-sheet rounded-2xl mx-auto p-[5.5%] flex flex-col justify-between">
+          <div class="absolute right-0 top-[28%] bg-sand-800 text-white px-1.5 py-4 rounded-l-md sheet-small font-bold tracking-widest uppercase" style="writing-mode: vertical-rl;">
+            verbs
+          </div>
+
+          <div class="space-y-[1.1cqi]">
+            <div class="border-b-2 border-sand-900 pb-[0.6cqi] flex items-baseline justify-between">
+              <h2 class="sheet-h1 font-serif font-bold tracking-tight text-sand-900">Phrasal verbs</h2>
+              <span class="font-bold text-sm text-sand-900">31</span>
+            </div>
+
+            <!-- Grammar Box 13a -->
+            <div class="relative pt-1">
+              <button type="button" onclick="openGrammarModal('${unit.id}', 'gram_13a')"
+                class="hotspot-grammar inset-0 w-full h-full" aria-label="Open Grammar Explanation: Phrasal verbs">
+                <span class="hotspot-badge bg-blue-700 text-white">📖 Phrasal Verbs Guide</span>
+              </button>
+              <div class="p-[1cqi] space-y-[0.45cqi] sheet-body bg-sand-100/75 rounded-lg border border-sand-300">
+                <p class="text-sand-800">
+                  A <strong>phrasal verb</strong> combines a verb with an adverb or preposition (e.g. <em>look after, set off, turn off, fill in</em>) to create a new meaning.
+                </p>
+              </div>
+            </div>
+
+            <!-- Exercise 13a -->
+            <div class="relative pt-1">
+              <button type="button" onclick="navigate('exercise', { unitId: '${unit.id}', exerciseId: 'ex_13a', returnPage: 31 })"
+                class="hotspot-exercise ${ev13a.checked ? 'completed' : ''} inset-0 w-full h-full" aria-label="Open Exercise 13a">
+                <span class="hotspot-badge ${ev13a.checked ? 'bg-emerald-700' : 'bg-magenta-600'} text-white">${badge13a}</span>
+              </button>
+              <div class="p-[0.9cqi] space-y-[0.35cqi] sheet-body">
+                <div><strong>a.</strong> Put each phrasal verb into its closest category: <strong>TRAVEL/DAILY ROUTINE</strong>, <strong>CARE/SEARCH</strong>, or <strong>MACHINES/FORMS</strong>.</div>
+                <div class="text-center font-semibold sheet-small bg-sand-100 border border-sand-300 rounded py-0.5 px-2">
+                  get up • look after • turn off • set off • look for • fill in • go away • turn on • find out
+                </div>
+              </div>
+            </div>
+
+            <!-- Exercise 13b -->
+            <div class="relative pt-1">
+              <button type="button" onclick="navigate('exercise', { unitId: '${unit.id}', exerciseId: 'ex_13b', returnPage: 31 })"
+                class="hotspot-exercise ${ev13b.checked ? 'completed' : ''} inset-0 w-full h-full" aria-label="Open Exercise 13b">
+                <span class="hotspot-badge ${ev13b.checked ? 'bg-emerald-700' : 'bg-magenta-600'} text-white">${badge13b}</span>
+              </button>
+              <div class="p-[0.9cqi] space-y-[0.3cqi] sheet-body">
+                <div><strong>b.</strong> Match each phrasal verb on the left with its meaning on the right.</div>
+                <div class="grid grid-cols-2 gap-x-4 gap-y-0.5 px-2 sheet-small">
+                  <div>1. look after &nbsp;&nbsp;&nbsp; a. take care of someone</div>
+                  <div>4. give up &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; d. stop trying or a habit</div>
+                  <div>2. set off &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b. start a journey</div>
+                  <div>5. look for &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; e. try to find something</div>
+                  <div>3. try on &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; c. put on clothes to check fit</div>
+                  <div>6. find out &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; f. get information</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-1.5 border-t border-sand-300 flex items-center justify-between sheet-small text-sand-800">
+            <span>© A &amp; C Black Publishers Ltd 2007. For reference see <em>Easier English Basic Dictionary</em></span>
+            <span class="font-bold">31</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPage32Sheet(unit) {
+      const ev13c = evaluateExercise(unit.id, unit.exercises[2]);
+      const ev13d = evaluateExercise(unit.id, unit.exercises[3]);
+
+      const badge13c = ev13c.checked ? `✓ ${ev13c.score}/${ev13c.total}` : `▶ 13c`;
+      const badge13d = ev13d.checked ? `✓ ${ev13d.score}/${ev13d.total}` : `▶ 13d`;
+
+      return `
+        <div class="book-sheet rounded-2xl mx-auto p-[5.5%] flex flex-col justify-between">
+          <div class="absolute left-0 top-[28%] bg-sand-800 text-white px-1.5 py-4 rounded-r-md sheet-small font-bold tracking-widest uppercase" style="writing-mode: vertical-rl; transform: rotate(180deg);">
+            verbs
+          </div>
+
+          <div class="space-y-[1.1cqi]">
+            <div class="border-b-2 border-sand-900 pb-[0.6cqi] flex items-baseline justify-between">
+              <span class="font-bold text-sm text-sand-900">32</span>
+              <h2 class="sheet-h2 font-serif font-bold text-sand-900">Phrasal verbs</h2>
+            </div>
+
+            <!-- Exercise 13c -->
+            <div class="relative pt-1">
+              <button type="button" onclick="navigate('exercise', { unitId: '${unit.id}', exerciseId: 'ex_13c', returnPage: 32 })"
+                class="hotspot-exercise ${ev13c.checked ? 'completed' : ''} inset-0 w-full h-full" aria-label="Open Exercise 13c">
+                <span class="hotspot-badge ${ev13c.checked ? 'bg-emerald-700' : 'bg-magenta-600'} text-white">${badge13c}</span>
+              </button>
+              <div class="p-[0.9cqi] space-y-[0.3cqi] sheet-body">
+                <div><strong>c.</strong> Complete each sentence with a suitable phrasal verb from the box.</div>
+                <div class="text-center font-semibold sheet-small bg-sand-100 border border-sand-300 rounded py-0.5 px-2">
+                  fill in • find out • gave up • get up • look after • set off • try on • turn off
+                </div>
+                <div class="sheet-small space-y-0.5">
+                  <div>1. We need to <span class="blank-line"></span> early tomorrow morning if we want to beat the traffic.</div>
+                  <div>2. Can you <span class="blank-line"></span> my younger brother while I go to the supermarket?</div>
+                  <div>3. Please <span class="blank-line"></span> the lights and television before you go to bed.</div>
+                  <div>4. I really like this jacket — can I <span class="blank-line"></span> it <span class="blank-line"></span>?</div>
+                  <div>5. Please <span class="blank-line"></span> this application form in black ink.</div>
+                  <div>6. He <span class="blank-line"></span> smoking two years ago and feels much healthier now.</div>
+                  <div>7. Let's search online to <span class="blank-line"></span> what time the concert starts tonight.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Exercise 13d -->
+            <div class="relative pt-1">
+              <button type="button" onclick="navigate('exercise', { unitId: '${unit.id}', exerciseId: 'ex_13d', returnPage: 32 })"
+                class="hotspot-exercise ${ev13d.checked ? 'completed' : ''} inset-0 w-full h-full" aria-label="Open Exercise 13d">
+                <span class="hotspot-badge ${ev13d.checked ? 'bg-emerald-700' : 'bg-magenta-600'} text-white">${badge13d}</span>
+              </button>
+              <div class="p-[0.9cqi] space-y-[0.4cqi] sheet-body">
+                <div><strong>d.</strong> Complete the short story below using suitable phrasal verbs from the box.</div>
+                <div class="text-center font-semibold sheet-small bg-sand-100 border border-sand-300 rounded py-0.5 px-2">
+                  broke down • came across • get on with • looked for • picked up • ran out of • turned up • woke up
+                </div>
+                <div class="sheet-small text-sand-800 leading-snug space-y-0.5">
+                  <div class="font-bold">A Day to Remember</div>
+                  <p>
+                    Last Sunday morning I (1) <span class="blank-line"></span> late and rushed to pack my bag. Halfway to the campsite, our car (2) <span class="blank-line"></span> on a quiet country lane, and we soon realised we had (3) <span class="blank-line"></span> drinking water. While I (4) <span class="blank-line"></span> a nearby farmhouse, I (5) <span class="blank-line"></span> an old friend from school. She kindly (6) <span class="blank-line"></span> us and drove us to the nearest garage, where a mechanic finally (7) <span class="blank-line"></span> to fix our car, and I really (8) <span class="blank-line"></span> my new camping neighbours!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-1.5 border-t border-sand-300 flex items-center justify-between sheet-small text-sand-800">
+            <span>© A &amp; C Black Publishers Ltd 2007. For reference see <em>Easier English Basic Dictionary</em></span>
+            <span class="font-bold">32</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPage33Sheet(unit) {
+      const ev14a = evaluateExercise(unit.id, unit.exercises[0]);
+      const ev14b = evaluateExercise(unit.id, unit.exercises[1]);
+
+      const badge14a = ev14a.checked ? `✓ ${ev14a.score}/${ev14a.total}` : `▶ 14a`;
+      const badge14b = ev14b.checked ? `✓ ${ev14b.score}/${ev14b.total}` : `▶ 14b`;
+
+      return `
+        <div class="book-sheet rounded-2xl mx-auto p-[5.5%] flex flex-col justify-between">
+          <div class="absolute right-0 top-[28%] bg-sand-800 text-white px-1.5 py-4 rounded-l-md sheet-small font-bold tracking-widest uppercase" style="writing-mode: vertical-rl;">
+            verbs
+          </div>
+
+          <div class="space-y-[1.1cqi]">
+            <div class="border-b-2 border-sand-900 pb-[0.6cqi] flex items-baseline justify-between">
+              <h2 class="sheet-h1 font-serif font-bold tracking-tight text-sand-900">Verb forms &amp; verb patterns</h2>
+              <span class="font-bold text-sm text-sand-900">33</span>
+            </div>
+
+            <!-- Grammar Box 14a -->
+            <div class="relative pt-1">
+              <button type="button" onclick="openGrammarModal('${unit.id}', 'gram_14a')"
+                class="hotspot-grammar inset-0 w-full h-full" aria-label="Open Grammar Explanation: Verb forms and verb patterns">
+                <span class="hotspot-badge bg-blue-700 text-white">📖 Verb Patterns Guide</span>
+              </button>
+              <div class="p-[1cqi] space-y-[0.45cqi] sheet-body bg-sand-100/75 rounded-lg border border-sand-300">
+                <p class="text-sand-800">
+                  Some verbs are followed by an <strong>-ing form</strong> (e.g. <em>enjoy, finish, mind, suggest</em>) or come after a preposition; others are followed by <strong>to + infinitive</strong> (e.g. <em>decide, hope, plan, promise, offer</em>).
+                </p>
+              </div>
+            </div>
+
+            <!-- Exercise 14a -->
+            <div class="relative pt-1">
+              <button type="button" onclick="navigate('exercise', { unitId: '${unit.id}', exerciseId: 'ex_14a', returnPage: 33 })"
+                class="hotspot-exercise ${ev14a.checked ? 'completed' : ''} inset-0 w-full h-full" aria-label="Open Exercise 14a">
+                <span class="hotspot-badge ${ev14a.checked ? 'bg-emerald-700' : 'bg-magenta-600'} text-white">${badge14a}</span>
+              </button>
+              <div class="p-[0.9cqi] space-y-[0.35cqi] sheet-body">
+                <div><strong>a.</strong> Put each verb into the group that shows the pattern it normally takes next: <strong>-ING FORM</strong> or <strong>TO + INFINITIVE</strong>.</div>
+                <div class="text-center font-semibold sheet-small bg-sand-100 border border-sand-300 rounded py-0.5 px-2">
+                  enjoy • decide • finish • hope • suggest • promise • mind • plan • avoid • offer
+                </div>
+              </div>
+            </div>
+
+            <!-- Exercise 14b -->
+            <div class="relative pt-1">
+              <button type="button" onclick="navigate('exercise', { unitId: '${unit.id}', exerciseId: 'ex_14b', returnPage: 33 })"
+                class="hotspot-exercise ${ev14b.checked ? 'completed' : ''} inset-0 w-full h-full" aria-label="Open Exercise 14b">
+                <span class="hotspot-badge ${ev14b.checked ? 'bg-emerald-700' : 'bg-magenta-600'} text-white">${badge14b}</span>
+              </button>
+              <div class="p-[0.9cqi] space-y-[0.3cqi] sheet-body">
+                <div><strong>b.</strong> Choose the correct verb form to complete each sentence.</div>
+                <div class="sheet-small space-y-0.5">
+                  <div>1. We decided <u>going / to go</u> to the coast instead of staying in the city.</div>
+                  <div>2. Have you finished <u>writing / to write</u> your report for the meeting?</div>
+                  <div>3. She promised <u>calling / to call</u> me as soon as her plane landed.</div>
+                  <div>4. I don't mind <u>waiting / to wait</u> a few extra minutes outside the café.</div>
+                  <div>5. He is very interested in <u>learning / to learn</u> how to play the guitar.</div>
+                  <div>6. They hope <u>visiting / to visit</u> their grandparents next weekend.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-1.5 border-t border-sand-300 flex items-center justify-between sheet-small text-sand-800">
+            <span>© A &amp; C Black Publishers Ltd 2007. For reference see <em>Easier English Basic Dictionary</em></span>
+            <span class="font-bold">33</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPage34Sheet(unit) {
+      const ev14c = evaluateExercise(unit.id, unit.exercises[2]);
+      const ev14d = evaluateExercise(unit.id, unit.exercises[3]);
+
+      const badge14c = ev14c.checked ? `✓ ${ev14c.score}/${ev14c.total}` : `▶ 14c`;
+      const badge14d = ev14d.checked ? `✓ ${ev14d.score}/${ev14d.total}` : `▶ 14d`;
+
+      return `
+        <div class="book-sheet rounded-2xl mx-auto p-[5.5%] flex flex-col justify-between">
+          <div class="absolute left-0 top-[28%] bg-sand-800 text-white px-1.5 py-4 rounded-r-md sheet-small font-bold tracking-widest uppercase" style="writing-mode: vertical-rl; transform: rotate(180deg);">
+            verbs
+          </div>
+
+          <div class="space-y-[1.1cqi]">
+            <div class="border-b-2 border-sand-900 pb-[0.6cqi] flex items-baseline justify-between">
+              <span class="font-bold text-sm text-sand-900">34</span>
+              <h2 class="sheet-h2 font-serif font-bold text-sand-900">Verb forms &amp; verb patterns</h2>
+            </div>
+
+            <!-- Exercise 14c -->
+            <div class="relative pt-1">
+              <button type="button" onclick="navigate('exercise', { unitId: '${unit.id}', exerciseId: 'ex_14c', returnPage: 34 })"
+                class="hotspot-exercise ${ev14c.checked ? 'completed' : ''} inset-0 w-full h-full" aria-label="Open Exercise 14c">
+                <span class="hotspot-badge ${ev14c.checked ? 'bg-emerald-700' : 'bg-magenta-600'} text-white">${badge14c}</span>
+              </button>
+              <div class="p-[0.9cqi] space-y-[0.3cqi] sheet-body">
+                <div><strong>c.</strong> Complete each sentence using the correct form (-ing or to + infinitive) of the verb in brackets.</div>
+                <div class="sheet-small space-y-0.5">
+                  <div>1. My brother really enjoys <span class="blank-line"></span> (read) adventure novels in bed.</div>
+                  <div>2. We can't afford <span class="blank-line"></span> (buy) a new car right now.</div>
+                  <div>3. Thank you so much for <span class="blank-line"></span> (help) us carry the boxes upstairs.</div>
+                  <div>4. They offered <span class="blank-line"></span> (stay) with us during the festival.</div>
+                  <div>5. I miss <span class="blank-line"></span> (live) near the sea since I moved inland.</div>
+                  <div>6. She agreed <span class="blank-line"></span> (move) her appointment to Thursday afternoon.</div>
+                  <div>7. After <span class="blank-line"></span> (clean) the kitchen, we sat down for a cup of tea.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Exercise 14d -->
+            <div class="relative pt-1">
+              <button type="button" onclick="navigate('exercise', { unitId: '${unit.id}', exerciseId: 'ex_14d', returnPage: 34 })"
+                class="hotspot-exercise ${ev14d.checked ? 'completed' : ''} inset-0 w-full h-full" aria-label="Open Exercise 14d">
+                <span class="hotspot-badge ${ev14d.checked ? 'bg-emerald-700' : 'bg-magenta-600'} text-white">${badge14d}</span>
+              </button>
+              <div class="p-[0.9cqi] space-y-[0.4cqi] sheet-body">
+                <div><strong>d.</strong> Complete the message below using the correct form (-ing or to + infinitive) of the verbs in the box.</div>
+                <div class="text-center font-semibold sheet-small bg-sand-100 border border-sand-300 rounded py-0.5 px-2">
+                  arriving • to bring • going • to join • to meet • playing • to take • watching
+                </div>
+                <div class="sheet-small text-sand-800 leading-snug space-y-0.5">
+                  <div class="font-bold">Weekend Plans</div>
+                  <p>
+                    I'm planning (1) <span class="blank-line"></span> a few friends at the park on Saturday afternoon. Maya suggested (2) <span class="blank-line"></span> a picnic, and Liam offered (3) <span class="blank-line"></span> his portable speaker. We enjoy (4) <span class="blank-line"></span> frisbee when the weather is warm, though I don't mind (5) <span class="blank-line"></span> from the sidelines if it gets too hot! Remember (6) <span class="blank-line"></span> some sun cream, and don't forget (7) <span class="blank-line"></span> your camera before (8) <span class="blank-line"></span> home for dinner.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-1.5 border-t border-sand-300 flex items-center justify-between sheet-small text-sand-800">
+            <span>© A &amp; C Black Publishers Ltd 2007. For reference see <em>Easier English Basic Dictionary</em></span>
+            <span class="font-bold">34</span>
+          </div>
+        </div>
+      `;
+    }
+
     function renderUnitView() {
       const unit = UNIT_DATA[appState.unitId] || UNIT_DATA.unit_1_adjectives;
       const minPage = unit.pages[0] || 1;
@@ -5573,6 +6513,12 @@
       else if (appState.page === 26) activeSheetHtml = renderPage26Sheet(unit);
       else if (appState.page === 27) activeSheetHtml = renderPage27Sheet(unit);
       else if (appState.page === 28) activeSheetHtml = renderPage28Sheet(unit);
+      else if (appState.page === 29) activeSheetHtml = renderPage29Sheet(unit);
+      else if (appState.page === 30) activeSheetHtml = renderPage30Sheet(unit);
+      else if (appState.page === 31) activeSheetHtml = renderPage31Sheet(unit);
+      else if (appState.page === 32) activeSheetHtml = renderPage32Sheet(unit);
+      else if (appState.page === 33) activeSheetHtml = renderPage33Sheet(unit);
+      else if (appState.page === 34) activeSheetHtml = renderPage34Sheet(unit);
 
       return `
         <div class="space-y-5">
@@ -5665,7 +6611,114 @@
 
       let itemsHtml = "";
 
-      if (ex.type === "sort") {
+      if (ex.id === "ex_1a") {
+        // Track selected chip for easy tap-to-move on touch/mobile or keyboard as well as native drag-and-drop
+        if (!appState.selectedDragItemId) appState.selectedDragItemId = null;
+
+        const unassignedItems = ex.items.filter(item => !(evalState.inputs[item.id] || ""));
+
+        const renderWordChip = (item, isPlaced = false) => {
+          const val = evalState.inputs[item.id] || "";
+          const isOk = evalState.itemResults[item.id];
+          const isSelected = appState.selectedDragItemId === item.id;
+
+          let chipStyle = "bg-white dark:bg-plum-800 text-sand-900 dark:text-sand-100 border-sand-300 dark:border-plum-600 hover:border-magenta-500";
+          if (isSelected) {
+            chipStyle = "bg-magenta-600 text-white border-magenta-700 ring-2 ring-gold-400";
+          }
+          if (evalState.checked && isPlaced) {
+            chipStyle = isOk
+              ? "bg-emerald-100 dark:bg-emerald-900/70 text-emerald-900 dark:text-emerald-100 border-emerald-600"
+              : "bg-rose-100 dark:bg-rose-900/70 text-rose-900 dark:text-rose-100 border-rose-600";
+          }
+
+          return `
+            <div draggable="true"
+              data-item-id="${item.id}"
+              ondragstart="handleDragStart(event, '${item.id}')"
+              ondragend="handleDragEnd(event)"
+              onclick="handleChipTap('${item.id}')"
+              class="px-3 py-1.5 rounded-xl border-2 ${chipStyle} font-bold text-xs sm:text-sm cursor-grab active:cursor-grabbing shadow-xs transition-all inline-flex items-center gap-1.5 select-none">
+              <span>${escapeHtml(item.word)}</span>
+              ${evalState.checked && isPlaced ? (
+                isOk
+                  ? `<span class="text-emerald-700 dark:text-emerald-300 font-extrabold">✓</span>`
+                  : `<span class="text-rose-700 dark:text-rose-300 font-extrabold">✗ (${item.answers.join("/")})</span>`
+              ) : ""}
+              ${isPlaced ? `
+                <button type="button" title="Return to word pool"
+                  onclick="event.stopPropagation(); handleInputChange('${unit.id}', '${ex.id}', '${item.id}', ''); appState.selectedDragItemId = null; renderCurrentView();"
+                  class="ml-0.5 text-[11px] opacity-70 hover:opacity-100 font-extrabold leading-none">
+                  ✕
+                </button>
+              ` : ""}
+            </div>
+          `;
+        };
+
+        const renderBucket = (catName, labelTitle, headerBadgeClass) => {
+          const placedInCat = ex.items.filter(item => (evalState.inputs[item.id] || "") === catName);
+          return `
+            <div data-drop-cat="${catName}"
+              ondragover="handleDragOver(event)"
+              ondragleave="handleDragLeave(event)"
+              ondrop="handleDropOnCategory(event, '${unit.id}', '${ex.id}', '${catName}')"
+              onclick="handleBucketTap('${unit.id}', '${ex.id}', '${catName}')"
+              class="min-h-[190px] p-4 rounded-2xl border-2 border-dashed border-sand-300 dark:border-plum-600 bg-white/80 dark:bg-plum-900/70 flex flex-col gap-3 transition-all">
+              <div class="flex items-center justify-between border-b border-sand-200 dark:border-plum-800 pb-2">
+                <span class="px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider ${headerBadgeClass}">
+                  ${labelTitle}
+                </span>
+                <span class="text-xs font-bold text-sand-800 dark:text-sand-300">
+                  ${placedInCat.length} ${placedInCat.length === 1 ? "word" : "words"}
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-2 flex-1 content-start">
+                ${placedInCat.length > 0
+                  ? placedInCat.map(it => renderWordChip(it, true)).join("")
+                  : `<div class="w-full py-8 text-center text-xs sm:text-sm text-sand-800/60 dark:text-sand-300/60 italic pointer-events-none">
+                      Drag adjectives here or tap a word then tap here
+                    </div>`
+                }
+              </div>
+            </div>
+          `;
+        };
+
+        itemsHtml = `
+          <div class="space-y-4">
+            <!-- Draggable Word Pool -->
+            <div data-drop-pool="true"
+              ondragover="handleDragOver(event)"
+              ondragleave="handleDragLeave(event)"
+              ondrop="handleDropOnPool(event, '${unit.id}', '${ex.id}')"
+              class="p-4 rounded-2xl bg-sand-100 dark:bg-plum-900/90 border-2 border-sand-300 dark:border-plum-700 space-y-2.5 transition-all">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-magenta-600 dark:text-gold-400">
+                  Adjectives to sort (${unassignedItems.length} remaining)
+                </div>
+                <div class="text-[11px] text-sand-800 dark:text-sand-300">
+                  Drag &amp; drop onto <strong>GOOD</strong> or <strong>BAD</strong> (or tap a word, then tap a box)
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 min-h-[42px]">
+                ${unassignedItems.length > 0
+                  ? unassignedItems.map(it => renderWordChip(it, false)).join("")
+                  : `<div class="text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 py-1">
+                      All adjectives placed! Press ✓ Check below to score your sort.
+                    </div>`
+                }
+              </div>
+            </div>
+
+            <!-- GOOD and BAD Drop Zones -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${renderBucket("GOOD", "GOOD (+)", "bg-emerald-100 text-emerald-900 dark:bg-emerald-900/70 dark:text-emerald-200")}
+              ${renderBucket("BAD", "BAD (-)", "bg-rose-100 text-rose-900 dark:bg-rose-900/70 dark:text-rose-200")}
+            </div>
+          </div>
+        `;
+      } else if (ex.type === "sort") {
         itemsHtml = `
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             ${ex.items.map(item => {
@@ -6050,6 +7103,85 @@
     function toggleInlineGrammar() {
       const panel = document.getElementById("inlineGrammarPanel");
       if (panel) panel.classList.toggle("hidden");
+    }
+
+    // Drag-and-drop + tap helpers for Exercise 1a
+    let draggedEx1aItemId = null;
+
+    function handleDragStart(event, itemId) {
+      draggedEx1aItemId = itemId;
+      appState.selectedDragItemId = itemId;
+      if (event && event.dataTransfer) {
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", itemId);
+      }
+      if (event && event.currentTarget) {
+        event.currentTarget.classList.add("opacity-50");
+      }
+    }
+
+    function handleDragEnd(event) {
+      if (event && event.currentTarget) {
+        event.currentTarget.classList.remove("opacity-50");
+      }
+      document.querySelectorAll(".drop-zone-active").forEach(el => el.classList.remove("drop-zone-active"));
+      draggedEx1aItemId = null;
+    }
+
+    function handleDragOver(event) {
+      event.preventDefault();
+      if (event.dataTransfer) {
+        event.dataTransfer.dropEffect = "move";
+      }
+      const zone = event.currentTarget;
+      if (zone && !zone.classList.contains("drop-zone-active")) {
+        zone.classList.add("drop-zone-active");
+      }
+    }
+
+    function handleDragLeave(event) {
+      const zone = event.currentTarget;
+      if (zone && !zone.contains(event.relatedTarget)) {
+        zone.classList.remove("drop-zone-active");
+      }
+    }
+
+    function handleDropOnCategory(event, unitId, exerciseId, catName) {
+      event.preventDefault();
+      if (event && event.currentTarget) {
+        event.currentTarget.classList.remove("drop-zone-active");
+      }
+      const itemId = (event && event.dataTransfer && event.dataTransfer.getData("text/plain")) || draggedEx1aItemId || appState.selectedDragItemId;
+      if (!itemId) return;
+      handleInputChange(unitId, exerciseId, itemId, catName);
+      appState.selectedDragItemId = null;
+      draggedEx1aItemId = null;
+      renderCurrentView();
+    }
+
+    function handleDropOnPool(event, unitId, exerciseId) {
+      event.preventDefault();
+      if (event && event.currentTarget) {
+        event.currentTarget.classList.remove("drop-zone-active");
+      }
+      const itemId = (event && event.dataTransfer && event.dataTransfer.getData("text/plain")) || draggedEx1aItemId || appState.selectedDragItemId;
+      if (!itemId) return;
+      handleInputChange(unitId, exerciseId, itemId, "");
+      appState.selectedDragItemId = null;
+      draggedEx1aItemId = null;
+      renderCurrentView();
+    }
+
+    function handleChipTap(itemId) {
+      appState.selectedDragItemId = (appState.selectedDragItemId === itemId) ? null : itemId;
+      renderCurrentView();
+    }
+
+    function handleBucketTap(unitId, exerciseId, catName) {
+      if (!appState.selectedDragItemId) return;
+      handleInputChange(unitId, exerciseId, appState.selectedDragItemId, catName);
+      appState.selectedDragItemId = null;
+      renderCurrentView();
     }
 
     function handleInputChange(unitId, exerciseId, itemId, value) {
